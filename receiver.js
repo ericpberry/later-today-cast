@@ -146,7 +146,7 @@
 
   /** The day was read to its end: the waiting screen after 5 minutes (the kit's rest). */
   function renderEnd() {
-    const n = chapters().filter((c) => c.type !== "").length;
+    const n = chapters().filter((c) => String(c.id).startsWith("item/")).length; // one not sorted yet counts too
     $("endLine").textContent = [day && day.date, n ? `${n} ${n === 1 ? "thought" : "thoughts"}` : null].filter(Boolean).join(" · ");
     show("end");
     if (kit) kit.restAfter("end");

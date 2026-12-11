@@ -1,0 +1,62 @@
+/* From page-reader@521bedf:receiver/style.css, adapted: Later Today's lilac and its own screens (mockup docs/design/R2TV.dc.html) */
+/* Later Today's TV page on the family's TV page kit (kit/kit.css, loaded first: fonts, greys, the 960 x 540 stage, the
+   idle footer, the paused chip, the speed corner, the message screens, the touch buttons, the word underline). This
+   file keeps the app's own: its lilac and its cards. No text under 18 on the stage, the paused chip at 15. Sizes times
+   --scale, the TV text size from the phone (0.85 Small, 1 Medium, 1.2 Large). */
+:root { --accent: #CF8CF7; --on-accent: #111317; }
+audio { display: none; }
+p, h1 { margin: 0; }
+.screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.mono { font: 400 calc(18px * var(--scale)) / 1 var(--mono); color: var(--secondary); white-space: nowrap; }
+.grow { flex: 1; }
+
+/* The app's name beside its disc: a placeholder until brand-studio's wordmark is in, as on the phone. */
+.name { display: inline-flex; align-items: center; gap: 10px; font: 700 20px / 1 var(--display); color: var(--ink); white-space: nowrap; }
+.disc { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); flex: none; }
+.big-name { font-size: 46px; gap: 22px; }
+.big-name .disc { width: 50px; height: 50px; }
+.hint { font-size: calc(20px * var(--scale)); line-height: 1.33; color: var(--secondary); }
+
+/* waiting: the family's Cast template, a faint glow in the app's colour */
+.idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  background: radial-gradient(ellipse 60% 55% at 50% 46%, rgba(207, 140, 247, 0.10), rgba(207, 140, 247, 0) 70%); }
+
+/* reading */
+.reading { display: flex; flex-direction: column; gap: 20px; padding: 30px 48px 30px; }
+.top { display: flex; align-items: center; gap: 14px; min-height: 24px; flex: none; }
+.day { font-size: calc(18px * var(--scale)); line-height: 1.2; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.middle { flex: 1; min-height: 0; display: flex; gap: 28px; }
+/* The card being read: the family's raised grey, held by a ring in the app's colour. */
+.card { flex: 1; min-width: 0; margin: 4px; padding: 24px 28px; border-radius: 26px; background: var(--raised); box-shadow: 0 0 0 1px var(--ground), 0 0 0 4px var(--accent);
+  display: flex; flex-direction: column; gap: 12px; }
+.kind { display: flex; align-items: center; gap: 12px; font-size: calc(18px * var(--scale)); line-height: 1.2; color: var(--secondary); flex: none; }
+.mark { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.mark svg { width: 20px; height: 20px; display: block; }
+.card-title { flex: none; font: 600 calc(32px * var(--scale)) / 1.16 var(--display); color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* Read words in ink, the rest in grey; the kit underlines the word being said. The box scrolls to keep it in view. */
+.text { flex: 1; min-height: 0; overflow: hidden; position: relative; font-size: calc(22px * var(--scale)); line-height: 1.5; color: var(--secondary); }
+.text .s, .text .w { transition: color 120ms; }
+.text .read, .text.read, .text.read .inner, .text.read .plain { color: var(--ink); }
+/* The day's cards: their marks and titles, the one being read marked. */
+.cards { flex: none; width: 264px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.cards div { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; font-size: 18px; line-height: 24px; color: var(--secondary); }
+.cards div span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cards div svg { width: 18px; height: 18px; flex: none; display: block; }
+.cards div.now { background: var(--raised); color: var(--ink); font-weight: 600; }
+.cards div.now svg { color: var(--accent); }
+.foot { flex: none; display: flex; flex-direction: column; gap: 10px; }
+.bar { height: 5px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.bar > div { height: 5px; border-radius: 3px; background: var(--accent); width: 0; }
+.times { display: flex; align-items: center; gap: 24px; }
+.next { flex: 1; min-width: 0; text-align: center; font-size: calc(18px * var(--scale)); line-height: 1.2; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The chip takes the elapsed time's corner while paused. */
+.reading .vk-paused-chip { left: 48px; bottom: 24px; }
+body.vk-paused:not(.touch) #elapsed { visibility: hidden; }
+
+/* end */
+.end { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.end-title { font: 600 calc(44px * var(--scale)) / 1.15 var(--display); }
+
+/* Smart displays with touch (Nest Hub): no column of cards; the kit's buttons at the bottom. */
+body.touch .cards { display: none; }
+body.touch .reading { padding-bottom: 138px; }

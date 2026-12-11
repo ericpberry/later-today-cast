@@ -99,6 +99,8 @@
     // Without word times it is simply there to read.
     $("text").classList.toggle("read", words.length === 0);
     $("text").scrollTop = 0;
+    wholeLines($("text"));
+    $("text").classList.toggle("more", $("text").scrollHeight - $("text").clientHeight > 2);
     last = { word: -2, second: -1 };
     if (screen !== "reading") show("reading");
     markCard();
@@ -113,11 +115,24 @@
     // A long day's column scrolls: the card being read in the middle of what shows.
     const d = box.children[at];
     if (d) box.scrollTop = Math.max(0, d.offsetTop - box.offsetTop - (box.clientHeight - d.offsetHeight) / 2);
+    // Where the column goes on above or below what shows, it fades: a title cut by the edge is not the day's last.
+    box.classList.toggle("above", box.scrollTop > 2);
+    box.classList.toggle("more", box.scrollHeight - box.scrollTop - box.clientHeight > 2);
     last.second = -1;
   }
 
   /** Every frame: the word being said, what has been read in ink, the line in view; once a second the bar and its times. */
   let last = { word: -2, second: -1 };
+  // A card longer than its box scrolls by whole lines. The box is seldom a whole number of lines high, so the
+  // last lines get that much room under them: the end of the card rests on a line's edge too. Gives the line's height.
+  function wholeLines(box) {
+    const line = parseFloat(getComputedStyle(box).lineHeight) || 1;
+    const inner = box.firstElementChild;
+    const room = inner && inner.offsetHeight > box.clientHeight ? Math.round(box.clientHeight % line) : 0;
+    const want = room ? room + "px" : "";
+    if (box.style.paddingBottom !== want) box.style.paddingBottom = want;
+    return line;
+  }
   function tick() {
     requestAnimationFrame(tick);
     if (screen !== "reading" || at < 0) return;
@@ -128,10 +143,13 @@
       last.word = wi;
       words.forEach((w, i) => { w.el.classList.toggle("now", i === wi); w.el.classList.toggle("read", i <= wi); });
       const box = $("text");
+      const line = wholeLines(box);
       if (wi >= 0 && box.scrollHeight > box.clientHeight) {
+        // Whole lines only: the word being said about a third of the way down, and no half line under the title.
         const e = words[wi].el;
-        box.scrollTop = Math.max(0, e.offsetTop - box.clientHeight / 3);
+        box.scrollTop = Math.max(0, Math.floor((e.offsetTop - box.clientHeight / 3) / line) * line);
       }
+      box.classList.toggle("more", box.scrollHeight - box.scrollTop - box.clientHeight > 2);
     }
     const sec = Math.floor(t / 1000);
     if (sec === last.second) return;

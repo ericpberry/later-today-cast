@@ -10,11 +10,9 @@ p, h1 { margin: 0; }
 .mono { font: 400 calc(18px * var(--scale)) / 1 var(--mono); color: var(--secondary); white-space: nowrap; }
 .grow { flex: 1; }
 
-/* The app's name beside its disc: a placeholder until brand-studio's wordmark is in, as on the phone. */
-.name { display: inline-flex; align-items: center; gap: 10px; font: 700 20px / 1 var(--display); color: var(--ink); white-space: nowrap; }
-.disc { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); flex: none; }
-.big-name { font-size: 46px; gap: 22px; }
-.big-name .disc { width: 50px; height: 50px; }
+/* The wordmark as given (docs/brand/later-today-wordmark-dark.svg): the disc and "Later Today", 5.434 times as wide as it is tall. */
+.wordmark { display: block; flex: none; width: 130.4px; height: 24px; }
+.wordmark-big { width: 326px; height: 60px; }
 .hint { font-size: calc(20px * var(--scale)); line-height: 1.33; color: var(--secondary); }
 
 /* waiting: the family's Cast template, a faint glow in the app's colour */
@@ -35,13 +33,19 @@ p, h1 { margin: 0; }
 .card-title { flex: none; font: 600 calc(32px * var(--scale)) / 1.16 var(--display); color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 /* Read words in ink, the rest in grey; the kit underlines the word being said. The box scrolls to keep it in view. */
 .text { flex: 1; min-height: 0; overflow: hidden; position: relative; font-size: calc(22px * var(--scale)); line-height: 1.5; color: var(--secondary); }
+/* Lines still to come below what shows fade out, so a line cut by the card's edge does not read as the end. */
+.text.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), transparent); }
 .text .s, .text .w { transition: color 120ms; }
 .text .read, .text.read, .text.read .inner, .text.read .plain { color: var(--ink); }
 /* The day's cards: their marks and titles, the one being read marked. */
-.cards { flex: none; width: 264px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
-.cards div { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; font-size: 18px; line-height: 24px; color: var(--secondary); }
-.cards div span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cards div svg { width: 18px; height: 18px; flex: none; display: block; }
+.cards { flex: none; width: 264px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; --above: #000; --below: #000;
+  -webkit-mask-image: linear-gradient(to bottom, var(--above), #000 40px, #000 calc(100% - 40px), var(--below)); mask-image: linear-gradient(to bottom, var(--above), #000 40px, #000 calc(100% - 40px), var(--below)); }
+.cards.above { --above: transparent; }
+.cards.more { --below: transparent; }
+.cards div { flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 8px 12px; border-radius: 14px; font-size: 18px; line-height: 24px; color: var(--secondary); }
+/* A long title takes a second line before it is cut ("Cold-climate heat pum…" said too little across a room). */
+.cards div span { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.cards div svg { width: 18px; height: 18px; flex: none; display: block; margin-top: 3px; }
 .cards div.now { background: var(--raised); color: var(--ink); font-weight: 600; }
 .cards div.now svg { color: var(--accent); }
 .foot { flex: none; display: flex; flex-direction: column; gap: 10px; }
